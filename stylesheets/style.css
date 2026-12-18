@@ -1,0 +1,926 @@
+
+/* =====================================
+   ST. ANTHONY CATHOLIC CHURCH
+   GENERAL SETTINGS
+===================================== */
+
+:root {
+    --burgundy: #541c2b;
+    --burgundy-dark: #38111c;
+    --gold: #c6a15b;
+    --cream: #f8f5ef;
+    --white: #ffffff;
+    --dark: #292929;
+    --grey: #777777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.section-padding {
+    padding: 90px 8%;
+}
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.site-header {
+    width: 100%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.navbar {
+    min-height: 85px;
+    padding: 12px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.church-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--burgundy);
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--burgundy);
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 1px;
+}
+
+.brand-name small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-links .admin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--burgundy);
+    color: var(--white);
+    padding: 11px 17px;
+    border-radius: 5px;
+}
+
+.nav-links .admin-link:hover {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: var(--burgundy);
+    cursor: pointer;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero-section {
+    min-height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 100px 8%;
+    color: var(--white);
+
+    background:
+        linear-gradient(90deg,
+        rgba(40,10,20,0.95),
+        rgba(40,10,20,0.55)),
+        linear-gradient(135deg, #541c2b, #8a5360);
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 80% 50%,
+        rgba(198,161,91,0.18),
+        transparent 40%
+    );
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-subtitle,
+.section-label {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero-content p {
+    max-width: 600px;
+    color: #eeeeee;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+}
+
+.primary-btn:hover {
+    background: var(--white);
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid var(--white);
+    color: var(--white);
+}
+
+.secondary-btn:hover {
+    background: var(--white);
+    color: var(--burgundy);
+}
+
+.hero-bottom-text {
+    position: absolute;
+    bottom: 25px;
+    right: 8%;
+    color: #eeeeee;
+    font-size: 13px;
+    z-index: 2;
+}
+
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.section-heading h2,
+.about-content h2,
+.contact-content h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    color: var(--burgundy);
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+
+/* =====================================
+   WELCOME SECTION
+===================================== */
+
+.welcome-section {
+    background: var(--cream);
+}
+
+.welcome-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.welcome-card {
+    background: var(--white);
+    padding: 35px 25px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.welcome-card:hover {
+    transform: translateY(-8px);
+}
+
+.welcome-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--burgundy);
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.welcome-card h3 {
+    color: var(--burgundy);
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    color: var(--grey);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
+
+.about-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 60px;
+}
+
+.about-image-placeholder {
+    min-height: 400px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #541c2b, #9b6572);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+}
+
+.placeholder-content i {
+    font-size: 70px;
+    color: var(--gold);
+}
+
+.placeholder-content h3 {
+    margin-top: 15px;
+    font-size: 25px;
+}
+
+.placeholder-content p {
+    font-size: 13px;
+    color: #eeeeee;
+}
+
+.about-content p {
+    color: var(--grey);
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--burgundy);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.text-link:hover {
+    color: var(--gold);
+}
+
+
+/* =====================================
+   MASS SECTION
+===================================== */
+
+.mass-section {
+    background: var(--cream);
+}
+
+.mass-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.mass-card {
+    background: var(--white);
+    padding: 35px 25px;
+    border-radius: 8px;
+    border-bottom: 4px solid var(--gold);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.mass-card:hover {
+    transform: translateY(-7px);
+}
+
+.mass-card > i {
+    font-size: 38px;
+    color: var(--burgundy);
+}
+
+.mass-card h3 {
+    color: var(--burgundy);
+    margin: 15px 0;
+}
+
+.mass-card p {
+    font-size: 13px;
+    color: var(--grey);
+    margin-bottom: 20px;
+}
+
+.mass-card span {
+    display: block;
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.schedule-note {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--grey);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   CHURCH FACILITIES
+===================================== */
+
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.facility-card {
+    background: var(--white);
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.facility-placeholder {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--white);
+    padding: 20px;
+    text-align: center;
+}
+
+.adult-building {
+    background: linear-gradient(135deg, #541c2b, #90616c);
+}
+
+.sunday-building {
+    background: linear-gradient(135deg, #80613b, #c6a15b);
+}
+
+.facility-placeholder i {
+    font-size: 65px;
+}
+
+.facility-placeholder span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.facility-info {
+    padding: 25px;
+}
+
+.facility-tag {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.facility-info h3 {
+    color: var(--burgundy);
+    margin: 10px 0;
+}
+
+.facility-info p {
+    color: var(--grey);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   MINISTRIES
+===================================== */
+
+.ministries-section {
+    background: var(--cream);
+}
+
+.ministries-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ministry-card {
+    background: var(--white);
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.ministry-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+}
+
+.ministry-card i {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.ministry-card h3 {
+    color: var(--burgundy);
+    margin: 15px 0 8px;
+}
+
+.ministry-card p {
+    color: var(--grey);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   EVENTS
+===================================== */
+
+.empty-events {
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--cream);
+    border-radius: 8px;
+}
+
+.empty-events i {
+    font-size: 45px;
+    color: var(--gold);
+}
+
+.empty-events h3 {
+    color: var(--burgundy);
+    margin: 12px 0;
+}
+
+.empty-events p {
+    color: var(--grey);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   CONTACT
+===================================== */
+
+.contact-section {
+    background: var(--cream);
+}
+
+.contact-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.contact-content > p {
+    color: var(--grey);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.contact-detail > i {
+    font-size: 23px;
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.contact-detail h4 {
+    color: var(--burgundy);
+}
+
+.contact-detail p {
+    color: var(--grey);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.site-footer {
+    background: var(--burgundy-dark);
+    color: var(--white);
+    padding: 65px 8% 0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 50px;
+    padding-bottom: 45px;
+}
+
+.footer-brand > i {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.footer-brand h3 {
+    font-size: 16px;
+    margin: 12px 0;
+}
+
+.footer-brand p,
+.footer-location p {
+    font-size: 13px;
+    color: #dddddd;
+}
+
+.footer-links h4,
+.footer-location h4 {
+    margin-bottom: 18px;
+    color: var(--gold);
+}
+
+.footer-links a {
+    display: block;
+    color: #dddddd;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-contact {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.footer-bottom {
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.footer-bottom p {
+    color: #dddddd;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        padding: 12px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .section-padding {
+        padding: 75px 5%;
+    }
+
+    .ministries-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-content {
+        gap: 30px;
+    }
+}
+
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 75px;
+        padding: 12px 5%;
+        position: relative;
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 21px;
+    }
+
+    .brand-name {
+        font-size: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 12px 0 20px;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+        padding: 11px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    /* HERO */
+
+    .hero-section {
+        min-height: 550px;
+        padding: 80px 6%;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(32px, 7vw, 48px);
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-bottom-text {
+        right: 5%;
+        left: 5%;
+        text-align: center;
+        font-size: 11px;
+    }
+
+    /* SECTIONS */
+
+    .section-padding {
+        padding: 60px 6%;
+    }
+
+    .welcome-cards,
+    .mass-content,
+    .about-section,
+    .facilities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section {
+        gap: 30px;
+    }
+
+    .about-image-placeholder {
+        min-height: 300px;
+    }
+
+    .facility-placeholder {
+        min-height: 240px;
+    }
+
+    .contact-content {
+        width: 100%;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+        padding: 50px 6% 0;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* =====================================
+   SMALL MOBILE PHONES
+===================================== */
+
+@media (max-width: 480px) {
+
+    .brand-name {
+        font-size: 13px;
+    }
+
+    .brand-name small {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .hero-section {
+        min-height: 500px;
+        padding: 65px 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+    .section-padding {
+        padding: 45px 5%;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .ministries-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-card,
+    .mass-card {
+        padding: 28px 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .contact-detail {
+        gap: 12px;
+    }
+}
